@@ -1,0 +1,23 @@
+scraper/
+  __init__.py        
+  main.py
+  sources/
+    __init__.py     
+    binance.py
+    alternative.py
+    fred.py
+    coinglass.py
+    macro_extra.py
+
+storage/
+  __init__.py        
+  notion_sync.py
+  briefing_writer.py
+
+.github/
+  workflows/
+    data_pipeline.yml
+
+requirements.txt
+.env.example
+.gitignore
