@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>War Room Sesi #009 — 2026-05-22</title>
+<style>
+  @page {
+    size: A4;
+    margin: 17mm 15mm 18mm 15mm;
+    @bottom-left   { content: "War Room — Trading Intelligence System  ·  Operating Manual v1.3"; font-size: 7pt; color: #94a3b8; }
+    @bottom-right  { content: "Sesi #009  ·  hal. " counter(page) " / " counter(pages); font-size: 7pt; color: #94a3b8; }
+  }
+  @page :first {
+    margin: 0;
+    @bottom-left  { content: ""; }
+    @bottom-right { content: ""; }
+  }
+
+  * { box-sizing: border-box; }
+  html { -weasy-hyphens: none; }
+  body {
+    font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+    font-size: 9.4pt;
+    line-height: 1.5;
+    color: #1e293b;
+    margin: 0;
+  }
+
+  /* ---------- COVER ---------- */
+  .cover {
+    height: 297mm;
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 30mm 22mm;
+    page-break-after: always;
+    position: relative;
+  }
+  .cover .kicker {
+    font-size: 10pt; letter-spacing: 4px; text-transform: uppercase;
+    color: #b8860b; font-weight: 700;
+  }
+  .cover h1 {
+    font-size: 33pt; line-height: 1.12; margin: 14mm 0 4mm 0; color: #f8fafc;
+    font-weight: 800; letter-spacing: -0.5px;
+  }
+  .cover .subtitle { font-size: 13pt; color: #94a3b8; margin-bottom: 18mm; font-weight: 400; }
+  .cover .meta-grid {
+    border-top: 1px solid #334155; border-bottom: 1px solid #334155;
+    padding: 7mm 0; margin: 6mm 0;
+  }
+  .cover .meta-row { display: flex; margin-bottom: 3.5mm; }
+  .cover .meta-row:last-child { margin-bottom: 0; }
+  .cover .meta-k { width: 46mm; color: #64748b; font-size: 8.5pt;
+    text-transform: uppercase; letter-spacing: 1.5px; padding-top: 1px; }
+  .cover .meta-v { flex: 1; color: #e2e8f0; font-size: 10.5pt; font-weight: 600; }
+  .cover .verdict-box {
+    margin-top: 14mm; background: #1e293b; border-left: 5px solid #b8860b;
+    padding: 7mm 8mm;
+  }
+  .cover .verdict-box .vlabel { font-size: 8.5pt; letter-spacing: 2px;
+    text-transform: uppercase; color: #b8860b; font-weight: 700; }
+  .cover .verdict-box .vmain { font-size: 21pt; font-weight: 800; color: #f8fafc; margin: 2mm 0; }
+  .cover .verdict-box .vsub { font-size: 9.5pt; color: #94a3b8; }
+  .cover .conv {
+    display: inline-block; margin-top: 5mm; background: #b8860b; color: #0f172a;
+    font-weight: 800; font-size: 10pt; padding: 2mm 5mm; border-radius: 2mm;
+  }
+  .cover .footnote {
+    position: absolute; bottom: 20mm; left: 22mm; right: 22mm;
+    font-size: 7.5pt; color: #64748b; border-top: 1px solid #1e293b; padding-top: 4mm;
+  }
+  .cover .footnote strong { color: #cbd5e1; }
+
+  /* ---------- GENERIC ---------- */
+  h2.sec {
+    font-size: 13.5pt; color: #0f172a; margin: 9mm 0 3mm 0;
+    padding-bottom: 1.6mm; border-bottom: 2.4px solid #0f172a; font-weight: 800;
+  }
+  h2.sec .phase {
+    font-size: 8pt; background: #0f172a; color: #fff; padding: 1mm 2.6mm;
+    border-radius: 1.5mm; margin-right: 3mm; vertical-align: 2.2px; letter-spacing: 0.5px;
+  }
+  h3.sub { font-size: 10.5pt; color: #0f172a; margin: 5mm 0 1.5mm 0; font-weight: 700; }
+  p { margin: 1.6mm 0; }
+  .lead { color: #475569; font-size: 9.2pt; }
+  strong { color: #0f172a; }
+  ul { margin: 1.5mm 0; padding-left: 5.5mm; }
+  li { margin: 0.9mm 0; }
+  .page-break { page-break-before: always; }
+  .avoid-break { page-break-inside: avoid; }
+  small { font-size: 7.8pt; color: #64748b; }
+
+  /* ---------- TABLES ---------- */
+  table.data { width: 100%; border-collapse: collapse; margin: 2.5mm 0; font-size: 8.4pt; }
+  table.data th {
+    background: #0f172a; color: #fff; text-align: left; padding: 1.8mm 2.2mm;
+    font-size: 7.6pt; text-transform: uppercase; letter-spacing: 0.4px;
+  }
+  table.data td { padding: 1.6mm 2.2mm; border-bottom: 0.5px solid #e2e8f0; vertical-align: top; }
+  table.data tr:nth-child(even) td { background: #f8fafc; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .up { color: #15803d; font-weight: 700; }
+  .down { color: #b91c1c; font-weight: 700; }
+  .flat { color: #64748b; font-weight: 700; }
+
+  /* confidence pills */
+  .cf { font-size: 6.8pt; padding: 0.4mm 1.6mm; border-radius: 1mm; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.3px; }
+  .cf-h { background: #dcfce7; color: #15803d; }
+  .cf-m { background: #fef9c3; color: #a16207; }
+  .cf-g { background: #fee2e2; color: #b91c1c; }
+
+  /* ---------- CALLOUT BOXES ---------- */
+  .box { border: 0.6px solid #cbd5e1; border-radius: 2mm; padding: 4mm 4.5mm; margin: 3mm 0; }
+  .box.tint { background: #f8fafc; }
+  .box.warn { background: #fff7ed; border-color: #fdba74; }
+  .box.flag { background: #fef2f2; border-color: #fecaca; }
+  .box.good { background: #f0fdf4; border-color: #bbf7d0; }
+  .box .bx-title { font-weight: 800; color: #0f172a; font-size: 9.5pt; margin-bottom: 1.5mm; }
+
+  /* ---------- AGENT CARDS ---------- */
+  .agent {
+    border: 0.6px solid #e2e8f0; border-left-width: 4.5px; border-radius: 1.5mm;
+    margin: 3mm 0; page-break-inside: avoid; overflow: hidden;
+  }
+  .agent .hd { padding: 2.2mm 3.5mm; color: #fff; }
+  .agent .hd .nm { font-size: 10.5pt; font-weight: 800; }
+  .agent .hd .dm { font-size: 7.6pt; opacity: 0.92; }
+  .agent .bd { padding: 2.8mm 3.5mm; font-size: 8.7pt; }
+  .agent .bd p { margin: 1.2mm 0; }
+  .agent .tags { padding: 2mm 3.5mm; background: #f8fafc; border-top: 0.5px solid #e2e8f0; }
+  .tag {
+    display: inline-block; font-size: 7pt; font-weight: 700; padding: 0.7mm 2mm;
+    border-radius: 1mm; margin: 0.6mm 1.4mm 0.6mm 0; text-transform: uppercase; letter-spacing: 0.3px;
+  }
+  .tag-k { background: #e2e8f0; color: #334155; }
+  .tag-confirms   { background: #dcfce7; color: #15803d; }
+  .tag-neutral    { background: #e2e8f0; color: #475569; }
+  .tag-challenges { background: #fee2e2; color: #b91c1c; }
+  .tag-verdict    { background: #0f172a; color: #fff; }
+
+  .c-druck  { border-left-color: #1d4ed8; } .c-druck  .hd { background: #1d4ed8; }
+  .c-ptj    { border-left-color: #0369a1; } .c-ptj    .hd { background: #0369a1; }
+  .c-liver  { border-left-color: #b45309; } .c-liver  .hd { background: #b45309; }
+  .c-soros  { border-left-color: #c2410c; } .c-soros  .hd { background: #c2410c; }
+  .c-wyck   { border-left-color: #15803d; } .c-wyck   .hd { background: #15803d; }
+  .c-taleb  { border-left-color: #b91c1c; } .c-taleb  .hd { background: #b91c1c; }
+  .c-clim   { border-left-color: #4338ca; } .c-clim   .hd { background: #4338ca; }
+
+  /* ---------- SCENARIO TREE ---------- */
+  .scen { border-radius: 2mm; padding: 3.5mm 4mm; margin: 2.6mm 0; page-break-inside: avoid; }
+  .scen.base { background: #f0fdf4; border: 0.6px solid #86efac; border-left: 5px solid #15803d; }
+  .scen.a1   { background: #fef2f2; border: 0.6px solid #fecaca; border-left: 5px solid #b91c1c; }
+  .scen.a2   { background: #eff6ff; border: 0.6px solid #bfdbfe; border-left: 5px solid #1d4ed8; }
+  .scen .sh { font-weight: 800; font-size: 10pt; color: #0f172a; }
+  .scen .sp {
+    float: right; font-weight: 800; font-size: 11pt; color: #fff;
+    padding: 0.5mm 3mm; border-radius: 1.5mm;
+  }
+  .scen.base .sp { background: #15803d; }
+  .scen.a1   .sp { background: #b91c1c; }
+  .scen.a2   .sp { background: #1d4ed8; }
+  .scen .row { margin-top: 1.6mm; font-size: 8.5pt; }
+  .scen .row .lbl { font-weight: 700; color: #0f172a; }
+
+  /* conviction meter */
+  .cmeter { margin: 2mm 0 1mm 0; }
+  .cmeter .track { height: 7mm; background: #e2e8f0; border-radius: 1.5mm; position: relative; }
+  .cmeter .fill { height: 7mm; background: #b8860b; border-radius: 1.5mm 0 0 1.5mm; }
+  .cmeter .scale { display: flex; font-size: 6.6pt; color: #94a3b8; margin-top: 0.6mm; }
+  .cmeter .scale span { flex: 1; }
+
+  /* decision options */
+  .opt { border: 0.6px solid #cbd5e1; border-radius: 1.5mm; padding: 2.8mm 3.5mm; margin: 2mm 0; }
+  .opt .ot { font-weight: 800; color: #0f172a; }
+  .opt.rec { border-color: #15803d; border-width: 1px; background: #f0fdf4; }
+  .recpill { font-size: 6.8pt; background: #15803d; color: #fff; padding: 0.5mm 2mm;
+    border-radius: 1mm; font-weight: 700; letter-spacing: 0.4px; }
+
+  .twocol { display: flex; gap: 5mm; }
+  .twocol > div { flex: 1; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <div class="kicker">War Room &nbsp;&middot;&nbsp; Trading Intelligence System</div>
+  <h1>Sesi #009<br>Drift Halt &amp; ETF Watch Week 4</h1>
+  <div class="subtitle">Laporan sesi adversarial 7-agen &mdash; debat, sintesis &amp; probability scenario mapping</div>
+
+  <div class="meta-grid">
+    <div class="meta-row"><div class="meta-k">Tanggal Sesi</div><div class="meta-v">2026-05-22 (Jumat)</div></div>
+    <div class="meta-row"><div class="meta-k">Framework</div><div class="meta-v">Operating Manual v1.3 &mdash; Co-Evolution Engine (10 fase)</div></div>
+    <div class="meta-row"><div class="meta-k">Trigger</div><div class="meta-v">User-initiated &mdash; "Mulai War Room" (Mode 1, full session)</div></div>
+    <div class="meta-row"><div class="meta-k">Aset Fokus</div><div class="meta-v">BTC (primary) &middot; TRX (secondary) &middot; spot-only</div></div>
+    <div class="meta-row"><div class="meta-k">Sesi Sebelumnya</div><div class="meta-v">#008 &mdash; ETF Watch Week 3/4 + LTH Acceleration (2026-05-20)</div></div>
+  </div>
+
+  <div class="verdict-box">
+    <div class="vlabel">Sintesis CSO &mdash; Base Case (P 65%)</div>
+    <div class="vmain">HOLD &mdash; Tahan Posisi</div>
+    <div class="vsub">Drift BTC 5-sesi BERHENTI &middot; F&amp;G recovery &middot; ETF cascade melambat &middot; value-add ARMED di $75&ndash;76k MA20W. Tidak ada add, tidak ada hedge.</div>
+    <span class="conv">CONVICTION SCORE &nbsp; 63 / 100</span>
+  </div>
+
+  <div class="footnote">
+    Dokumen pendukung keputusan (decision-support), <strong>bukan</strong> rekomendasi investasi tersantun regulasi.
+    Final Decision Maker = Allesandro. Probabilitas adalah estimasi judgmental, bukan prediksi.
+    Data per 2026-05-22 via live web search + carry-forward Data Briefing 2026-05-20 &mdash; tingkat keyakinan data ditandai di Fase 2.
+  </div>
+</div>
+
+<!-- ============ EXECUTIVE SNAPSHOT ============ -->
+<h2 class="sec"><span class="phase">RINGKASAN</span>Decision Snapshot</h2>
+<p class="lead">Sesi #009 adalah sesi ke-5 berturut atas pattern BTC sub-$80k. Yang berubah: untuk pertama kali dalam 5 sesi, drift BTC <strong>berhenti</strong> &mdash; dan tiga sinyal sekunder (F&amp;G, ETF, stablecoin) ikut membaik bersamaan. Sesi ini menilai apakah perbaikan itu cukup untuk mengubah aksi, atau cukup untuk sekadar menaikkan keyakinan.</p>
+
+<div class="twocol avoid-break">
+  <div>
+    <table class="data">
+      <tr><th colspan="2">Posisi Saat Ini (est. 2026-05-22)</th></tr>
+      <tr><td>BTC</td><td class="num">14.22% NAV &middot; 0.03444 BTC @ avg $74,193</td></tr>
+      <tr><td>&nbsp;&nbsp;PnL unrealized</td><td class="num up">+4.32% (+$110)</td></tr>
+      <tr><td>TRX</td><td class="num">2.08% NAV &middot; 1,066.41 TRX @ avg $0.3285</td></tr>
+      <tr><td>&nbsp;&nbsp;PnL unrealized</td><td class="num up">+11.1% (+$39)</td></tr>
+      <tr><td>Total kripto</td><td class="num">~16.3% NAV (~$3,055)</td></tr>
+      <tr><td>Cash / IDR</td><td class="num">~83.7% (~$15,700)</td></tr>
+      <tr><td>NAV total</td><td class="num">Rp 300 jt (~$18,750 @ 16,000)</td></tr>
+    </table>
+  </div>
+  <div>
+    <table class="data">
+      <tr><th colspan="2">Output Sesi</th></tr>
+      <tr><td>Action Type</td><td><strong>Hold</strong> (no add, no hedge)</td></tr>
+      <tr><td>Conviction</td><td><strong>63</strong> / 100 &nbsp;<small>(#008: 60)</small></td></tr>
+      <tr><td>Base Case</td><td>P 65% &mdash; re-accumulation extends</td></tr>
+      <tr><td>Compass Check</td><td>CONFIRMS &mdash; 6 / 1 / 0</td></tr>
+      <tr><td>Fase 5.5 review</td><td>Tidak trigger (CHALLENGES &lt; 3)</td></tr>
+      <tr><td>CSO Confidence Tier</td><td>Medium</td></tr>
+      <tr><td>Cynefin</td><td>Complex &mdash; probe-sense-respond</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="box good avoid-break">
+  <div class="bx-title">Apa yang berubah vs Sesi #008</div>
+  <ul>
+    <li><strong>Drift BTC berhenti.</strong> Seri 5-sesi $82.8k &rarr; $79.3k &rarr; $78.4k &rarr; $77.2k &rarr; <strong>$77.4k</strong> &mdash; reading pertama yang <em>tidak</em> lebih rendah. Low mingguan $76.3k (19 Mei) di-bounce.</li>
+    <li><strong>F&amp;G recovery.</strong> Naik dari 27 (Fear dalam) ke zona ~40 &mdash; loop reflexive negatif Soros mulai patah.</li>
+    <li><strong>ETF outflow melambat tajam.</strong> Laju harian runtuh: -$649M (Sen, terbesar sejak Januari) &rarr; -$331M (Sel) &rarr; ~-$70M (sesi terakhir). Cascade kehilangan energi.</li>
+    <li><strong>Kontraksi stablecoin berhenti.</strong> USDT+USDC ~$267B stabil/ekspansi tipis (vs -0.23% 7D di #008) &mdash; reservoir dry-powder mengisi ulang.</li>
+  </ul>
+  <p style="margin-bottom:0;"><strong>Yang belum berubah / risiko:</strong> ETF 7-hari rolling masih negatif (minggu ke-4 watch Compass); delta LTH terkini tidak terverifikasi sesi ini (data gap); drift-halt baru 1 sesi; F&amp;G ~40 masih zona Fear; tail geopolitik (Timur Tengah) baru aktif sebagai headline.</p>
+</div>
+
+<!-- ============ FASE 0-1 ============ -->
+<h2 class="sec"><span class="phase">FASE 0&ndash;1</span>Trigger &amp; Pre-Session</h2>
+<p><strong>Fase 0 &mdash; Trigger.</strong> Sesi dipicu user ("run the warroom") &mdash; user-initiated, bukan otomatis dari <em>/briefing</em>. Catatan untuk Bias Pre-Check (Fase 2.6): sesi user-initiated menaikkan bobot confirmation bias dibanding sesi yang dipicu surfacing otomatis briefing engine.</p>
+<p><strong>Fase 1 &mdash; Pre-Session Question.</strong> Tidak ada topik spesifik dari user &rarr; full session mode, scope default = posisi spot BTC/TRX existing. Pertanyaan inti yang di-frame CSO: <em>"Setelah 4 sesi HOLD, apakah perbaikan multi-sinyal sesi ini (drift halt + F&amp;G + ETF + stablecoin) sudah cukup untuk mengubah aksi &mdash; atau hanya cukup untuk menaikkan keyakinan pada thesis yang sama?"</em></p>
+
+<!-- ============ FASE 2 ============ -->
+<h2 class="sec"><span class="phase">FASE 2</span>Smart Data Collection &amp; Data Gap Reporting</h2>
+<p class="lead">Data dikumpulkan 2026-05-22 via live web search; metrik makro &amp; on-chain yang bergerak lambat di-carry-forward dari Data Briefing 2026-05-20 (harga BTC nyaris flat &rarr; carry-forward valid). Tingkat keyakinan ditandai per baris.</p>
+
+<table class="data">
+  <tr><th>Metrik</th><th>Sesi #008 (05-20)</th><th>Sesi #009 (05-22)</th><th>Arah</th><th>Keyakinan</th></tr>
+  <tr><td>BTC Price</td><td class="num">$77,208</td><td class="num">~$77,400</td><td class="flat">FLAT +0.3%</td><td><span class="cf cf-h">High</span></td></tr>
+  <tr><td>Weekly range</td><td class="num">&mdash;</td><td class="num">open $80,560 / low $76,300 / now ~$77.4k</td><td class="flat">range $4.26k &lt; 1&times;ATR</td><td><span class="cf cf-h">High</span></td></tr>
+  <tr><td>Regime 200-DMA</td><td class="num">BULL (+26%)</td><td class="num">BULL (~+26%, MA200W $61,375)</td><td class="flat">SAMA</td><td><span class="cf cf-h">High</span></td></tr>
+  <tr><td>MA20 Weekly</td><td class="num">$75,029</td><td class="num">~$75,029 (BTC +3.2% di atas)</td><td class="flat">SAMA</td><td><span class="cf cf-m">Med</span></td></tr>
+  <tr><td>MA50 Weekly</td><td class="num">$94,046</td><td class="num">~$94,046 (BTC -17.6% di bawah)</td><td class="flat">SAMA</td><td><span class="cf cf-m">Med</span></td></tr>
+  <tr><td>Fear &amp; Greed</td><td class="num">27 (Fear)</td><td class="num">~40 (Fear, recovering)</td><td class="up">MEMBAIK +13</td><td><span class="cf cf-m">Med</span></td></tr>
+  <tr><td>ETF Flows (7D rolling)</td><td class="num">-$1.98B</td><td class="num">~-$1.5 s/d -$2B, laju harian RUNTUH</td><td class="up">MELAMBAT</td><td><span class="cf cf-h">High</span></td></tr>
+  <tr><td>MVRV Z-Score</td><td class="num">0.75</td><td class="num">~0.75 (deep value; web: "accumulation zone")</td><td class="flat">SAMA</td><td><span class="cf cf-m">Med</span></td></tr>
+  <tr><td>NUPL</td><td class="num">0.294 (Optimism)</td><td class="num">~0.29 (Optimism)</td><td class="flat">SAMA</td><td><span class="cf cf-m">Med</span></td></tr>
+  <tr><td>LTH Supply</td><td class="num">16.24M (+80K/6d)</td><td class="num">delta terkini TIDAK TERVERIFIKASI</td><td class="flat">DATA GAP</td><td><span class="cf cf-g">Gap</span></td></tr>
+  <tr><td>Exchange Netflow</td><td class="num">+632 BTC (1D)</td><td class="num">tidak ada angka fresh</td><td class="flat">DATA GAP</td><td><span class="cf cf-g">Gap</span></td></tr>
+  <tr><td>Stablecoin (USDT+USDC)</td><td class="num">$266.5B (-0.23% 7D)</td><td class="num">~$267B (USDT $189.6B / USDC $77.6B), stabil&ndash;ekspansi tipis</td><td class="up">MEMBAIK</td><td><span class="cf cf-h">High</span></td></tr>
+  <tr><td>M2 US</td><td class="num">$22.69T (+2.3% 6M)</td><td class="num">~$22.69T (+2.3% 6M)</td><td class="flat">SAMA</td><td><span class="cf cf-m">Med</span></td></tr>
+  <tr><td>Fed Rate</td><td class="num">3.63%</td><td class="num">3.63%</td><td class="flat">SAMA</td><td><span class="cf cf-h">High</span></td></tr>
+  <tr><td>DXY</td><td class="num">99.31</td><td class="num">~99.3</td><td class="flat">FLAT</td><td><span class="cf cf-h">High</span></td></tr>
+  <tr><td>Yield 2s10s</td><td class="num">+54bp (steep)</td><td class="num">~+55bp (10Y ~4.62% / 2Y ~4.07%)</td><td class="flat">SAMA, steep</td><td><span class="cf cf-h">High</span></td></tr>
+  <tr><td>Open Interest</td><td class="num">$7.96B</td><td class="num">~$7.9&ndash;8.0B (terkompresi)</td><td class="flat">SAMA</td><td><span class="cf cf-m">Med</span></td></tr>
+  <tr><td>Funding Rate</td><td class="num">+0.0087% (netral)</td><td class="num">~netral</td><td class="flat">SAMA</td><td><span class="cf cf-m">Med</span></td></tr>
+  <tr><td>TRX</td><td class="num">$0.3556</td><td class="num">~$0.365 (mcap ~$34.7B, #8)</td><td class="up">+2.7%</td><td><span class="cf cf-h">High</span></td></tr>
+  <tr><td>TRX RS vs BTC (7d)</td><td class="num">+6.5%</td><td class="num">~+3% (BTC flat, TRX +3.3% 7d)</td><td class="up">OUTPERFORM</td><td><span class="cf cf-m">Med</span></td></tr>
+</table>
+
+<div class="box flag avoid-break">
+  <div class="bx-title">Data Gap Reporting &mdash; jujur soal yang tidak diketahui</div>
+  <ul>
+    <li><strong>Delta LTH Supply terkini (gap kritis).</strong> Angka delta LTH 7-hari tidak bisa diverifikasi presisi sesi ini. Web mengonfirmasi <em>kualitatif</em> ("long-term holders absorbing supply") tapi tanpa angka. Ini penting karena <strong>invalidation base case justru bergantung pada LTH</strong> ("LTH flat/negatif 2-minggu rolling"). Diperlakukan: <em>diasumsikan masih akumulasi</em> (per web kualitatif), ditandai <strong>UNVERIFIED</strong>, dijadikan watch item #1.</li>
+    <li><strong>Fear &amp; Greed &mdash; diskrepansi sumber.</strong> Briefing engine War Room (alternative.me) mencatat 27 pada 05-20; sumber web independen (CoinStats) menunjukkan 39&ndash;40 di jendela yang sama. Dicatat ~40 / recovering, keyakinan Medium. Apa pun angka presisinya (33 atau 40), <em>arahnya naik</em> &mdash; itu yang dipakai untuk reasoning. Rekomendasi: /briefing berikutnya rekonsiliasi sumber.</li>
+    <li><strong>On-chain &amp; derivatif di-carry-forward.</strong> MVRV Z, NUPL, OI, funding dibawa dari briefing 05-20. Valid karena harga BTC nyaris flat (2 hari, +0.3%) &rarr; metrik ini hampir tidak bergerak. Tetap ditandai Medium.</li>
+  </ul>
+</div>
+
+<h3 class="sub">Klasifikasi Tier C3 (Adaptation Threshold)</h3>
+<table class="data">
+  <tr><th>Sinyal</th><th>Pembacaan</th><th>Tier</th></tr>
+  <tr><td>Price action BTC</td><td>Range mingguan $4.26k &lt; 1&times; ATR weekly ($5.97k)</td><td>Tier 1 &mdash; noise</td></tr>
+  <tr><td>Fear &amp; Greed</td><td>Recovering +13 (positif)</td><td>Bukan sinyal Tier</td></tr>
+  <tr><td>ETF flow 7D rolling</td><td>Masih sub -$1B &mdash; <strong>minggu ke-4</strong> watch Compass; tapi laju harian RUNTUH</td><td>Tier 2 &rarr; <strong>kandidat Tier 3 (ON WATCH)</strong></td></tr>
+  <tr><td>Stablecoin supply</td><td>Kontraksi berhenti, stabil/ekspansi tipis</td><td>Tier 1 (positif)</td></tr>
+  <tr><td>200-DMA / MVRV regime / weekly close &lt;$72k</td><td>Tidak ada satu pun yang tembus</td><td>Tidak ada Tier 3 terkonfirmasi</td></tr>
+</table>
+<p><strong>Net klasifikasi:</strong> Hanya <em>satu</em> sinyal eskalasi (ETF minggu ke-4). Tier 3 mandatory butuh event terkonfirmasi (200-DMA cross, MVRV regime change, weekly close &lt;$72k) <em>atau</em> &ge;2 Tier 2 simultan &mdash; keduanya tidak terpenuhi. ETF minggu ke-4 di-<em>surface</em> sebagai pertanyaan sentral sesi, tapi <strong>tidak otomatis memicu Tier 3</strong>. Lihat resolusi di Konflik Utama &amp; Fase 5.5.</p>
+
+<!-- ============ FASE 2.5 ============ -->
+<h2 class="sec page-break"><span class="phase">FASE 2.5</span>Cynefin &amp; Strategic Compass</h2>
+<div class="twocol">
+  <div class="box tint">
+    <div class="bx-title">Cynefin Domain</div>
+    <p style="margin-bottom:0;"><strong>COMPLEX</strong> &mdash; probe-sense-respond (konsisten sesi #005&ndash;#008). Sinyal masih bertarung: jam-watch ETF berdetak ke minggu-4 sementara <em>breadth</em> membaik (drift halt, F&amp;G, stablecoin). Tidak ada hubungan sebab-akibat yang jelas &rarr; Complex, bukan Complicated. Implikasi: aksi kecil &amp; ber-invalidation eksplisit, bukan bet besar.</p>
+  </div>
+  <div class="box tint">
+    <div class="bx-title">Strategic Compass (v1.3-bootstrap, 2026-05-14)</div>
+    <p><strong>Multi-Quarter Thesis:</strong> "Cautiously bullish dengan asymmetric risk awareness."</p>
+    <p><strong>Tactical Bias:</strong> Long (cautious).</p>
+    <p style="margin-bottom:0;"><strong>Active Watch List:</strong> ETF flow 7D rolling &amp; LTH weekly delta &mdash; keduanya relevan langsung sesi ini.</p>
+  </div>
+</div>
+<p>CSO me-restate Compass di awal sesi: posisi 25 bulan post-halving, re-accumulation extended; on-chain belum exhausted; macro tailwind intact. Shift triggers Compass (weekly close &lt;$72k, 200-DMA break, MVRV cross 5/7, Fed hawkish pivot, stablecoin -5%/30D, DXY &gt;105 sustained, macro tail) &mdash; <strong>nol yang tembus</strong> sesi ini.</p>
+
+<!-- ============ FASE 2.6 ============ -->
+<h2 class="sec"><span class="phase">FASE 2.6</span>Bias Pre-Check (C7)</h2>
+<div class="box warn">
+  <table class="data" style="margin:0;">
+    <tr><td style="width:42mm;"><strong>User Likely Bias</strong></td><td>Setelah 4 HOLD berturut, risiko dua arah: (a) <em>desensitisasi</em> &mdash; mengabaikan perbaikan nyata sesi ini karena "selalu HOLD"; atau (b) <em>over-reading</em> &mdash; menganggap satu print stabil = "drift selesai, aman add". Karena sesi ini user-initiated (bukan surfacing /briefing), bobot confirmation naik: kemungkinan user mencari framework untuk memvalidasi "saatnya add".</td></tr>
+    <tr><td><strong>Bias Type</strong></td><td>Recency (primary) + Confirmation (sekunder)</td></tr>
+    <tr><td><strong>Counter-Assignment</strong></td><td><strong>PTJ</strong> &mdash; prompt eksplisit: <em>"Apakah drift-halt durable atau dead-cat pause? Apakah fresh add BTC @ $77.4k benar-benar lolos R/R DAN kualitas entry? Tahan godaan membaca satu print flat sebagai trend-change."</em> Catatan tambahan: Druckenmiller diberi nudge sekunder di Fase 4 untuk meng-counter over-caution &mdash; "kalau perbaikan nyata, sebutkan trigger add yang seharusnya menyala".</td></tr>
+    <tr><td><strong>User Acknowledge</strong></td><td>Confirmed (lihat Fase 6 &mdash; keputusan final user).</td></tr>
+  </table>
+</div>
+
+<!-- ============ FASE 3 ============ -->
+<h2 class="sec page-break"><span class="phase">FASE 3</span>Reaksi Independen 7 Agen</h2>
+<p class="lead">Tiap agen bereaksi independen sebelum debat, lengkap dengan MQ-tag (multi-quarter) dan Compass Tag (CONFIRMS / NEUTRAL / CHALLENGES).</p>
+
+<div class="agent c-druck">
+  <div class="hd"><span class="nm">Stanley Druckenmiller</span> &nbsp;<span class="dm">Macro &middot; Liquidity &middot; 12&ndash;18M forward</span></div>
+  <div class="bd">
+    <p><strong>Three-Lens.</strong> Valuasi undervalued (MVRV Z ~0.75, jauh dari top zone 5&ndash;7). Likuiditas EKSPANSI intact: M2 $22.69T +2.3% 6M, Fed 3.63% restrictive-tapi-tidak-hiking, 2s10s ~+55bp steep &amp; normalizing, HYG/LQD 0.741 risk-on, DXY ~99.3 flat. Technical mixed (BTC +26% di atas MA200W, -17.6% di bawah MA50W).</p>
+    <p><strong>Macro frame sesi ini.</strong> Yang penting: laju outflow ETF <em>runtuh</em> (-$649M Senin &rarr; ~-$70M sesi terakhir) &mdash; impuls institutional re-pricing sedang <em>exhausting</em>, bukan compounding. Itu menguatkan baca lama: ETF = noise, bukan sinyal makro (kuantitas ETF flow &lt;&lt; M2 monthly expansion). Kontraksi stablecoin <em>berhenti</em> (~$267B) &mdash; reservoir dry-powder mengisi ulang. Watch baru: 10Y +4.62% gerak atas headline Timur Tengah &mdash; monitor, belum liquidity event. Add-gate tidak berubah: pyramide hanya di breakout $84k ATAU hold bersih $75&ndash;76k MA20W.</p>
+  </div>
+  <div class="tags">
+    <span class="tag tag-k">MQ-12-18mo: SAME</span>
+    <span class="tag tag-k">Conviction 6.5/10 (naik tipis)</span>
+    <span class="tag tag-confirms">Compass: CONFIRMS</span>
+    <span class="tag tag-verdict">Verdict: HOLD BTC, add-gate tak berubah</span>
+  </div>
+</div>
+
+<div class="agent c-ptj">
+  <div class="hd"><span class="nm">Paul Tudor Jones</span> &nbsp;<span class="dm">Defense First &middot; R/R ketat &nbsp;[COUNTER-ASSIGNED: recency/confirmation]</span></div>
+  <div class="bd">
+    <p><strong>Regime.</strong> 200-DMA BULL intact (+26% buffer di atas MA200W $61,375).</p>
+    <p><strong>Atas counter-assignment.</strong> Apakah drift-halt durable? Satu print flat ($77.2k&rarr;$77.4k) setelah 5-sesi decrement <em>bukan</em> reversal &mdash; itu satu titik data; durability butuh STRUKTUR higher-low atau reclaim. R/R fresh add BTC @ $77,400: stop $72k = risiko $5,400 &rarr; T1 $94k = R/R <strong>3.07</strong> (LOLOS min 1:3, tipis). TAPI $77.4k mid-range $72&ndash;94k = <strong>BUKAN pivotal point</strong> &mdash; filter kualitas-entry Step 4 tetap GAGAL. R/R lolos; timing entry tidak. Entry bersih tetap test $75&ndash;76k MA20W hold (R/R ~5.3) &mdash; dan BTC sudah datang dalam 1.7% dari situ ($76.3k low) lalu bounce <em>tanpa test terkonfirmasi</em>.</p>
+    <p><strong>Defense verdict.</strong> Bounce-sebelum-test itu justru jebakan yang diincar recency bias &mdash; "saya kelewatan test-nya, add saja sekarang". Jangan. Posisi BTC +4.3% PnL, buffer ke stop $72k ~7%. Funding netral, OI ~$8B = zero leverage stress.</p>
+  </div>
+  <div class="tags">
+    <span class="tag tag-k">R/R add @ $77.4k = 3.07 (lolos, entry mid-range)</span>
+    <span class="tag tag-confirms">Compass: CONFIRMS</span>
+    <span class="tag tag-verdict">Verdict: WAIT trigger, HOLD, NO chase-add</span>
+  </div>
+</div>
+
+<div class="agent c-liver">
+  <div class="hd"><span class="nm">Jesse Livermore</span> &nbsp;<span class="dm">Price Action &middot; Pivotal Points &middot; Tape</span></div>
+  <div class="bd">
+    <p><strong>Line of least resistance BTC.</strong> Masih UP &mdash; tapi karakter tape <em>berubah</em>: decrement monotonik 5-sesi ($82.8k&rarr;$77.2k) PATAH sesi ini ($77.4k = reading pertama yang tidak lebih rendah). Low $76.3k (19 Mei) + bounce = kandidat <em>minor pivotal point</em> terbentuk (konvergensi support sekunder Wyckoff + zona MA20W). Tapi UNCONFIRMED &mdash; butuh higher-low + reclaim ber-volume. $77.4k mid-range = belum pivotal point, 5-step filter tetap GAGAL Step 4 &rarr; WAIT.</p>
+    <p><strong>Effort/Result.</strong> OI terkompresi lebih jauh sementara harga bertahan = pola absorption intact (sesi ke-4). Sign-of-strength dibutuhkan: reclaim $80k ber-volume ATAU test $75&ndash;76k lalu spring ber-volume. Sign-of-weakness: weekly close &lt;$72k.</p>
+    <p><strong>TRX.</strong> RS vs BTC 7d ~+3% &mdash; TRX bounce (+3.3% 7d vs BTC flat). Gradient 30d yang "fading" di #008 sudah <em>stabil</em>, bukan reversal. TRX masih OUTPERFORM mild; tanpa pivotal point &rarr; sinyal lemah-medium.</p>
+  </div>
+  <div class="tags">
+    <span class="tag tag-k">Tape: decrement 5-sesi PATAH</span>
+    <span class="tag tag-confirms">Compass: CONFIRMS</span>
+    <span class="tag tag-verdict">Verdict: GO FISHING, arm $75&ndash;76k watch</span>
+  </div>
+</div>
+
+<div class="agent c-soros">
+  <div class="hd"><span class="nm">George Soros</span> &nbsp;<span class="dm">Reflexivity &middot; Boom-Bust &middot; Narrative</span></div>
+  <div class="bd">
+    <p><strong>Status reflexive loop &mdash; SHIFT penting.</strong> #007/#008 = harga-turun + fear-stuck = mild NEGATIVE reflexive loop sustained. Sesi ini: harga-STABIL + fear-RECOVERING (F&amp;G 27&rarr;~40) = loop negatif itu sedang <em>PATAH</em>. Belum loop positif (F&amp;G 40 masih zona Fear, bukan Greed), tapi self-reinforcing downside sudah berhenti.</p>
+    <p><strong>ETF re-classify.</strong> Persistensi 3-minggu menaikkan tag saya ke CHALLENGES(mild) di #008 &mdash; tapi DESELERASI (-$649M&rarr;-$70M) adalah tell-nya: cascade outflow reflexif yang kehilangan laju itu <em>exhausting</em>, bukan transisi ke Stage 5. Pertanyaan re-classify terjawab: ini BUKAN Moment-of-Truth breakdown &mdash; ini late-Stage-4 Reinforcement yang ditest, dan bertahan.</p>
+  </div>
+  <div class="tags">
+    <span class="tag tag-k">MQ-Boom-Bust-Stage: 4&ndash;5, tilt BALIK ke 4</span>
+    <span class="tag tag-neutral">Compass: NEUTRAL (de-escalate dari CHALLENGES)</span>
+    <span class="tag tag-verdict">Verdict: HOLD, loop turning konstruktif</span>
+  </div>
+</div>
+
+<div class="agent c-wyck">
+  <div class="hd"><span class="nm">Richard Wyckoff</span> &nbsp;<span class="dm">Market Structure &middot; Smart Money</span></div>
+  <div class="bd">
+    <p><strong>Tiga Hukum BTC.</strong> Demand cooling <em>PAUSED</em> (harga berhenti grinding lower &mdash; non-decrement pertama dalam 5 sesi). Supply: TIDAK distribusi &mdash; on-chain kualitatif konfirmasi LTH masih absorbing (&#9888; delta presisi terkini = data gap sesi ini, ditandai). Low $76.3k (19 Mei) = zona support sekunder $75&ndash;76k MA20W DIDEKATI (dalam 1.7%) lalu hold &mdash; itu perilaku <em>test</em> Phase-B re-accumulation, walau bukan tag MA20W bersih.</p>
+    <p><strong>9 Buying Tests ~6/9 = Setup B+.</strong> Drift-halt + support-hold mempertahankan upgrade dari #008; akan ke 7/9 = A- pada spring MA20W terkonfirmasi ber-volume. Cause/Effect: range $72&ndash;94k kini ~3.5 bulan &mdash; building cause MODERATE-LARGE; proyeksi resolve-up $94k&rarr;$115k via P&amp;F count. &#9888; Caveat: 25 bulan post-halving = di luar window standar Phase-D &mdash; re-accumulation extended, bukan tekstual.</p>
+  </div>
+  <div class="tags">
+    <span class="tag tag-k">MQ-Halving-Phase: D&ndash;E ambiguous</span>
+    <span class="tag tag-k">9 Buying Tests: ~6/9 (Setup B+)</span>
+    <span class="tag tag-confirms">Compass: CONFIRMS</span>
+    <span class="tag tag-verdict">Verdict: HOLD BTC, conviction firm</span>
+  </div>
+</div>
+
+<div class="agent c-taleb">
+  <div class="hd"><span class="nm">Nassim Taleb</span> &nbsp;<span class="dm">Tail Risk &middot; Antifragile &middot; Sizing</span></div>
+  <div class="bd">
+    <p><strong>Refresh 3 Tail Risks.</strong> (1) <em>ETF flow cascade</em> &mdash; DE-ESKALASI: laju runtuh -$649M&rarr;-$70M; cascade kehilangan energi. Masih live (7d rolling negatif) tapi skenario fat-tail "forced liquidation -25&ndash;40%" butuh RE-akselerasi yang tidak terjadi. (2) <em>Geopolitik</em> &mdash; flag marginal BARU: 10Y bergerak atas headline Timur Tengah; eskalasi Iran/Taiwan riil = tail tak-ter-hedge &mdash; saat ini headline, bukan event, tapi dicatat. (3) <em>USDT/Tron regulatory</em> &mdash; struktural, tak berubah.</p>
+    <p><strong>Counter-Evidence (mandatory non-empty).</strong> vs thesis bull: ETF 7d masih net-negatif (minggu 4); delta LTH UNVERIFIED sesi ini (data gap nyata &mdash; invalidation base case bergantung padanya); range $72&ndash;94k ~3.5 bln = risiko exhaustion di window post-halving extended; F&amp;G 40 masih Fear, recovery belum terbukti sustained; tail geopolitik baru aktif. vs thesis bear: deselerasi ETF, kontraksi stablecoin berhenti, OI terkompresi (fragility leverage berkurang), kurva steepening.</p>
+    <p><strong>Fragility &amp; sizing.</strong> 5 sesi washout leverage TANPA kerusakan struktural = mild antifragile-positive. BTC ROBUST (Lindy 17th), TRX ROBUST (Lindy 9th); portfolio ~16.3% jauh di bawah cap absolut 25&ndash;30%. Via Negativa: JANGAN chase bounce, JANGAN add tanpa trigger sanctioned, jaga dry powder ~83.7%.</p>
+  </div>
+  <div class="tags">
+    <span class="tag tag-k">Hedge protocol: 0&ndash;1 / 3 kondisi &rarr; NO hedge</span>
+    <span class="tag tag-confirms">Compass: CONFIRMS</span>
+    <span class="tag tag-verdict">Verdict: HOLD ~16.3%, no add tanpa trigger</span>
+  </div>
+</div>
+
+<div class="agent c-clim">
+  <div class="hd"><span class="nm">Climate-Thesis &mdash; Allesandro (User)</span> &nbsp;<span class="dm">Crypto Specialist &middot; Iklim/Musim/Cuaca</span></div>
+  <div class="bd">
+    <p><strong>Step 0 Cynefin:</strong> COMPLEX &rarr; probe-sense-respond (sesi ke-5). <strong>Howard Marks Checklist:</strong> on-chain undervalued (MVRV Z ~0.75, NUPL ~0.29 Optimism); sentimen Fear tapi MEMBAIK (27&rarr;40); loose money verified; momentum negative-leaning tapi STABIL; konsensus mixed; likuiditas: ETF outflow persistent-tapi-melambat, reservoir stablecoin mengisi ulang.</p>
+    <p><strong>Iklim/Musim/Cuaca.</strong> Iklim (makro): NEUTRAL, tilt mild-konstruktif. Musim (siklus BTC): late re-accumulation, support-hold. Cuaca (momentum): drift berhenti. <strong>Chart-as-cermin:</strong> grind 5-sesi memantulkan tekanan redemption ETF; sesi ini chart BERHENTI grinding sementara laju ETF runtuh &mdash; dua cermin (harga + flow) RE-KONVERGEN. <strong>Kontradiksi-as-Signal:</strong> tetap Kategori (b) zigzag-noise, tapi tilt deteriorasi FLAT &mdash; sub-tren memburuk berakhir, bukan regime transition.</p>
+    <p><strong>Multiple Hypothesis (feed C2):</strong> H1 (65%) drift-halt = re-accumulation confirmed; H2 (20%) ETF re-akselerasi / LTH stall &rarr; bear escalation; H3 (15%) reclaim tajam $80k+ &rarr; jalur breakout. <strong>TRX:</strong> gradient RS stabil &mdash; kekhawatiran "fading" #008 tidak compounding; thesis utility ($89.7B USDT-TRC20) intact &rarr; HOLD.</p>
+  </div>
+  <div class="tags">
+    <span class="tag tag-k">Hypothesis: H1 65 / H2 20 / H3 15</span>
+    <span class="tag tag-confirms">Compass: CONFIRMS</span>
+    <span class="tag tag-verdict">Verdict: HOLD, konfirmasi dulu sebelum aksi</span>
+  </div>
+</div>
+
+<!-- ============ FASE 4 ============ -->
+<h2 class="sec page-break"><span class="phase">FASE 4</span>Free Debate</h2>
+<p class="lead">Empat pertukaran utama yang mengubah atau menajamkan posisi agen.</p>
+
+<div class="box tint avoid-break">
+  <div class="bx-title">1 &nbsp; PTJ &times; Druckenmiller &mdash; tegangan counter-bias</div>
+  <p style="margin-bottom:0;">PTJ menahan: drift-halt baru satu print, jangan chase. Druckenmiller (di-nudge soal over-caution): <em>"setuju no-chase &mdash; tapi sebutkan trigger-nya. Kalau framework tidak bisa mengartikulasikan apa yang AKAN membuatnya add, 4-HOLD berubah jadi paralysis."</em> <strong>Resolusi:</strong> trigger add MEMANG terartikulasi dan tidak berubah ($84k weekly close ATAU hold bersih $75&ndash;76k MA20W ber-volume). Framework tidak paralysis &mdash; ia <em>gated</em>; gate-nya sekadar belum tersentuh. HOLD di sini adalah keputusan aktif, bukan non-keputusan.</p>
+</div>
+<div class="box tint avoid-break">
+  <div class="bx-title">2 &nbsp; Soros &times; Taleb &mdash; ETF minggu ke-4</div>
+  <p style="margin-bottom:0;">Soros de-eskalasi (deselerasi = exhaustion). Taleb setuju cascade kehilangan energi, tapi mencatat data gap (LTH unverified) + flag geopolitik baru. <strong>Resolusi:</strong> watch ETF minggu-4 <em>tersentuh</em> tapi Tier 3 TIDAK terkonfirmasi &mdash; status watch ETF diturunkan dari "escalating" (#008) ke <strong>"decelerating, on-watch"</strong>.</p>
+</div>
+<div class="box tint avoid-break">
+  <div class="bx-title">3 &nbsp; Wyckoff &times; Livermore &mdash; apakah $76.3k itu test MA20W?</div>
+  <p style="margin-bottom:0;"><strong>Resolusi:</strong> APPROACH, bukan TEST bersih (dalam 1.7%, bounce lebih awal). Trigger value-add TIDAK menyala &mdash; tetap ARMED menunggu tag $75&ndash;76k yang sebenarnya, ber-volume.</p>
+</div>
+<div class="box flag avoid-break">
+  <div class="bx-title">4 &nbsp; Data gap LTH &mdash; diakui semua agen</div>
+  <p style="margin-bottom:0;">Invalidation base case ("LTH flat/negatif 2-minggu") tidak bisa diverifikasi penuh sesi ini. Perlakuan jujur: <em>asumsikan masih akumulasi</em> (per web kualitatif), tandai <strong>UNVERIFIED</strong>, jadikan watch item #1. Kalau /briefing berikutnya menunjukkan LTH stall &rarr; bobot Alt 1 langsung naik.</p>
+</div>
+
+<!-- ============ FASE 5 ============ -->
+<h2 class="sec"><span class="phase">FASE 5</span>CSO Synthesis (Structured)</h2>
+
+<h3 class="sub">Konsensus Utama</h3>
+<p>Regime BULL intact (BTC +26% di atas MA200W $61,375). On-chain undervalued (MVRV Z ~0.75, NUPL ~0.29 Optimism). Macro tailwind intact (M2 +2.3% 6M, Fed tidak hiking, 2s10s ~+55bp steep). Drift BTC 5-sesi BERHENTI ($77.2k&rarr;$77.4k, non-decrement pertama); F&amp;G recovery (27&rarr;~40); laju outflow ETF runtuh (-$649M&rarr;-$70M); kontraksi stablecoin berhenti (~$267B). Posisi ~16.3% NAV appropriately sized. Stop $72k weekly close terdefinisi.</p>
+
+<h3 class="sub">Konflik Utama &amp; Resolusi</h3>
+<table class="data">
+  <tr><th>Konflik</th><th>Resolusi</th></tr>
+  <tr><td>Watch ETF minggu-4 tersentuh vs laju melambat + breadth membaik</td><td>Watch tersentuh, Tier 3 TIDAK terkonfirmasi &rarr; status diturunkan ke "decelerating, on-watch".</td></tr>
+  <tr><td>Drift-halt: trend-change atau dead-cat?</td><td>Perubahan karakter genuine, tapi baru 1 sesi &mdash; konstruktif, belum actionable; butuh konfirmasi higher-low.</td></tr>
+  <tr><td>Fresh add R/R 3.07 lolos vs entry mid-range gagal Step 4</td><td>WAIT trigger sanctioned; no chase. R/R cukup, kualitas entry tidak.</td></tr>
+  <tr><td>Data gap LTH vs ketergantungan invalidation base case</td><td>Asumsikan masih akumulasi (web kualitatif), tandai UNVERIFIED, jadikan watch #1.</td></tr>
+</table>
+
+<h3 class="sub">Multi-Quarter View (C5)</h3>
+<div class="box tint">
+  <p><strong>12&ndash;18mo Thesis:</strong> BTC dalam late-Phase-D re-accumulation extended; on-chain belum exhausted (MVRV Z ~0.75 deep value, NUPL Optimism, LTH absorbing); macro tailwind intact &rarr; resolusi UP ke $94k &rarr; $115&ndash;123k dalam 6&ndash;12 bulan.</p>
+  <p><strong>Key Drivers:</strong> Druckenmiller MQ &mdash; SAME (likuiditas ekspansi intact) &middot; Wyckoff MQ-Halving-Phase &mdash; D&ndash;E ambiguous (25 bln post-halving) &middot; Soros MQ-Boom-Bust-Stage &mdash; 4&ndash;5, tilt balik ke 4 (de-eskalasi dari #008).</p>
+  <p><strong>TRX MQ:</strong> utility hold &mdash; dominasi settlement USDT-TRC20 (~$89.7B di Tron) intact; gradient RS stabil; defensif low-beta, tanpa perubahan.</p>
+  <p><strong>What Would Invalidate (12&ndash;18mo):</strong> BTC weekly close &lt;$72k; LTH flat/negatif 2-minggu rolling; 200-DMA flip BEAR; Fed hawkish pivot; ETF outflow RE-akselerasi sustained sub -$2B/minggu; macro tail geopolitik nyata.</p>
+  <p style="margin-bottom:0;"><strong>Relationship to Strategic Compass:</strong> CONFIRMS &mdash; item watch-list ETF tersentuh minggu-4 tapi melambat; net breadth membaik vs #008.</p>
+</div>
+
+<h3 class="sub">Strategic Compass Check (gerbang Fase 5.5)</h3>
+<table class="data">
+  <tr><th>Agen</th><th>Compass Tag</th><th>Agen</th><th>Compass Tag</th></tr>
+  <tr><td>Druckenmiller</td><td><span class="cf cf-h">CONFIRMS</span></td><td>Wyckoff</td><td><span class="cf cf-h">CONFIRMS</span></td></tr>
+  <tr><td>PTJ</td><td><span class="cf cf-h">CONFIRMS</span></td><td>Taleb</td><td><span class="cf cf-h">CONFIRMS</span></td></tr>
+  <tr><td>Livermore</td><td><span class="cf cf-h">CONFIRMS</span></td><td>Climate-Thesis</td><td><span class="cf cf-h">CONFIRMS</span></td></tr>
+  <tr><td>Soros</td><td><span class="cf cf-m">NEUTRAL</span> <small>(de-escalate dari CHALLENGES #008)</small></td><td colspan="2"><strong>Total: 6 CONFIRMS / 1 NEUTRAL / 0 CHALLENGES</strong></td></tr>
+</table>
+<p>CHALLENGES (0) &lt; 3 &rarr; <strong>Fase 5.5 TIDAK trigger.</strong> Compass tidak disentuh; tactical bias "Long (cautious)" tidak berubah. Lihat Fase 5.5 untuk catatan watch-list.</p>
+
+<h3 class="sub page-break">Scenario Tree (C2) &mdash; &Sigma; P = 100%</h3>
+
+<div class="scen base">
+  <span class="sp">P 65%</span>
+  <div class="sh">BASE CASE &mdash; Drift-halt mengkonfirmasi re-accumulation</div>
+  <div class="row"><span class="lbl">Thesis:</span> Decrement 5-sesi patah; cascade ETF exhausting; stablecoin mengisi ulang &mdash; re-accumulation Phase B intact, BTC membangun base higher-low di $76&ndash;78k.</div>
+  <div class="row"><span class="lbl">Action FOR NOW:</span> HOLD ~16.3% NAV (BTC ~14.2% + TRX ~2.1%). Value-add ARMED: test bersih $75&ndash;76k MA20W hold ber-volume ATAU weekly close &gt;$84k = +5% BTC. Tidak add sekarang, tidak add TRX, tidak hedge.</div>
+  <div class="row"><span class="lbl">Invalidation:</span> BTC weekly close &lt;$72,000 ATAU LTH supply flat/negatif 2-minggu rolling.</div>
+  <div class="row"><span class="lbl">Confirmation:</span> higher-low di atas $76.3k; ATAU weekly close &gt;$80k ber-volume; ATAU ETF flows flip positif 7D rolling.</div>
+</div>
+
+<div class="scen a1">
+  <span class="sp">P 20%</span>
+  <div class="sh">ALTERNATIVE 1 &mdash; ETF re-akselerasi / LTH stall &rarr; bear escalation</div>
+  <div class="row"><span class="lbl">Trigger:</span> ETF 7D rolling re-akselerasi sustained sub -$2B ATAU LTH flat/negatif 2-minggu rolling ATAU BTC weekly close &lt;$72k.</div>
+  <div class="row"><span class="lbl">Action IF TRIGGERED:</span> Protokol Tier 3 &mdash; compass review wajib; re-assess scenario tree; pertimbangkan hedge kalau 2/3 kondisi terpenuhi; kalau LTH flip negatif &rarr; exit/reduce BTC 50% ke stablecoin.</div>
+  <div class="row"><span class="lbl">Watch:</span> ETF 7D rolling, delta LTH mingguan, ambang weekly-close $72k.</div>
+</div>
+
+<div class="scen a2">
+  <span class="sp">P 15%</span>
+  <div class="sh">ALTERNATIVE 2 &mdash; Reclaim tajam: BTC &gt;$80k ber-volume + ETF flip positif</div>
+  <div class="row"><span class="lbl">Trigger:</span> BTC reclaim $80k+ ber-volume + ETF positif 7D rolling + F&amp;G sustained &gt;50.</div>
+  <div class="row"><span class="lbl">Action IF TRIGGERED:</span> arm Tranche 1 +5% BTC di weekly close &gt;$84k (add-ladder existing). Stop $72k.</div>
+  <div class="row"><span class="lbl">Watch:</span> volume di reclaim, reversal ETF, sustain F&amp;G &gt;50.</div>
+</div>
+
+<h3 class="sub">Action Type &amp; Position Delta</h3>
+<div class="box tint">
+  <p><strong>Action Type:</strong> Hold. <strong>Position Delta:</strong> tidak ada perubahan immediate.</p>
+  <ul style="margin-bottom:0;">
+    <li><strong>BTC ~14.2% NAV</strong> &mdash; add-ladder ARMED: Tranche 1 +5% di MANA-DULU antara weekly close &gt;$84k ATAU hold bersih $75&ndash;76k MA20W ber-volume; Tranche 2 +5% di weekly close &gt;$94k. Stop weekly close &lt;$72k = exit/reduce 50%. Target T1 $94k / T2 $115k / T3 $123k.</li>
+    <li><strong>TRX ~2.1% NAV</strong> &mdash; hold, ROBUST tervalidasi, no add, no stop (2% size-to-survive). Tetap watchlist aktif (Livermore).</li>
+    <li><strong>Hedge</strong> &mdash; TIDAK. Protokol butuh min 2/3 kondisi; saat ini 0&ndash;1/3 (ETF tail melambat, stablecoin sehat, tidak ada distribusi Wyckoff).</li>
+  </ul>
+</div>
+
+<h3 class="sub">Structured Reasoning (C4)</h3>
+<table class="data avoid-break">
+  <tr><th style="width:34mm;">Field</th><th>Konten</th></tr>
+  <tr><td><strong>CSO Evidence Supporting</strong></td><td>
+    &bull; Druckenmiller: likuiditas ekspansi VERIFIED (M2 +2.3% 6M, Fed tidak hiking, 2s10s steep) &mdash; FRED.<br>
+    &bull; Wyckoff: support $75&ndash;76k DIDEKATI &amp; hold; LTH masih absorbing (kualitatif) &mdash; on-chain.<br>
+    &bull; PTJ: regime BULL +26% buffer; R/R add 3.07 (lolos) &mdash; 200-DMA filter + R/R math.<br>
+    &bull; Soros: loop reflexive negatif PATAH (F&amp;G 27&rarr;40); cascade ETF deselerasi &mdash; sentiment + flow data.<br>
+    &bull; Taleb: laju ETF runtuh; OI terkompresi (fragility leverage turun); stablecoin stabil &mdash; derivatif + stablecoin data.<br>
+    &bull; Livermore: decrement monotonik 5-sesi PATAH (perubahan karakter tape) &mdash; price action.</td></tr>
+  <tr><td><strong>CSO Counter-Evidence</strong><br><small>(mandatory non-empty)</small></td><td>
+    &bull; ETF 7D rolling MASIH net-negatif &mdash; minggu ke-4 watch Compass.<br>
+    &bull; Delta LTH terkini UNVERIFIED (data gap) &mdash; invalidation base case bergantung langsung pada metrik ini.<br>
+    &bull; Drift-halt baru 1 sesi &mdash; satu print bukan trend; bisa dead-cat pause.<br>
+    &bull; F&amp;G ~40 masih zona Fear &mdash; recovery belum terbukti sustained.<br>
+    &bull; Tail geopolitik (Timur Tengah) baru aktif sebagai headline &mdash; tail tak-ter-hedge.<br>
+    &bull; Sesi HOLD ke-5 berturut &mdash; recency bias ter-surface; range $72&ndash;94k ~3.5 bln = risiko exhaustion di window post-halving extended.</td></tr>
+  <tr><td><strong>CSO Synthesis Logic</strong></td><td>
+    <p style="margin-top:0;">Pertanyaan inti sesi: apakah perbaikan multi-sinyal cukup mengubah aksi, atau hanya menaikkan keyakinan? Resolusi: <em>menaikkan keyakinan, belum mengubah aksi</em>. Empat perbaikan (drift-halt, F&amp;G, deselerasi ETF, stabilisasi stablecoin) adalah <strong>nyata dan saling menguatkan</strong> &mdash; bukan satu sinyal terisolasi, jadi layak menggeser probabilitas. Tapi semuanya bersifat <em>konfirmasi awal</em>, bukan trigger: drift-halt baru 1 sesi, F&amp;G masih Fear, ETF masih net-negatif.</p>
+    <p>Net efek probabilitas: Base case NAIK ke 65% (dari 60% di #008) untuk merefleksikan breadth yang membaik. Alt 1 (bear escalation) TURUN ke 20% (laju ETF runtuh mengurangi probabilitas cascade). Alt 2 (reclaim tajam) tetap 15%.</p>
+    <p>Kenapa aksi tetap HOLD meski conviction naik: tidak ada satu pun add-trigger sanctioned yang menyala. BTC @ $77.4k mid-range &mdash; R/R 3.07 lolos tapi entry bukan pivotal point (Step 4 gagal). Disiplin: WAIT test $75&ndash;76k MA20W ber-volume ATAU breakout $84k. Bounce-sebelum-test ($76.3k low lalu naik) persis jebakan yang diincar recency bias &mdash; PTJ counter-assignment berhasil menahan godaan chase.</p>
+    <p style="margin-bottom:0;">Data gap LTH adalah caveat jujur terbesar: invalidation base case bergantung pada LTH, dan delta presisinya tidak terverifikasi sesi ini. Itu sebabnya conviction di-cap di 63, bukan lebih tinggi &mdash; dan kenapa LTH jadi watch item #1.</p></td></tr>
+  <tr><td><strong>CSO Confidence Tier</strong></td><td><strong>Medium</strong> &mdash; reasoning terstruktur, counter-evidence substantif (data gap diakui terbuka), bukan echo chamber. Outcome confidence tidak di-claim &mdash; output adalah scenario tree probabilistik.</td></tr>
+</table>
+
+<h3 class="sub">Conviction Score</h3>
+<div class="cmeter avoid-break">
+  <div class="track"><div class="fill" style="width:63%;"></div></div>
+  <div class="scale"><span>0</span><span>&nbsp;</span><span>40</span><span>55</span><span>70</span><span style="text-align:right;">85&nbsp;&nbsp;100</span></div>
+</div>
+<p><strong>63 / 100</strong> &mdash; naik tipis dari plateau 60 (#006&ndash;#008). Berada di band 56&ndash;70 ("akumulasi kecil 5&ndash;15%" per legend). Kenaikan +3 merefleksikan perbaikan breadth yang nyata &amp; multi-sinyal; di-cap oleh (a) data gap LTH yang belum terverifikasi dan (b) drift-halt yang baru 1 sesi. <strong>Penting:</strong> conviction naik TAPI aksi tetap HOLD &mdash; karena belum ada add-trigger sanctioned yang menyala. Conviction mengukur keyakinan pada thesis; aksi di-gate oleh trigger, bukan oleh conviction semata.</p>
+
+<p style="margin-top:3mm;"><strong>Sintesis CSO (one-line):</strong> <em>Drift BTC 5-sesi BERHENTI + F&amp;G recovery + cascade ETF melambat + stablecoin stabil &rarr; thesis re-accumulation mild MENGUAT; watch ETF tersentuh minggu-4 tapi melambat (Tier 3 tidak terkonfirmasi); HOLD, value-add armed di $75&ndash;76k MA20W; Conviction 63, Compass CONFIRMS 6/1/0.</em></p>
+
+<!-- ============ FASE 5.5 ============ -->
+<h2 class="sec"><span class="phase">FASE 5.5</span>Strategic Compass Check</h2>
+<div class="box good">
+  <p><strong>Fase 5.5 TIDAK trigger.</strong> Hanya 1 agen (Soros) di bawah CONFIRMS, dan itu NEUTRAL &mdash; bukan CHALLENGES. Ambang review (&ge;3 CHALLENGES) tidak terpenuhi. Compass v1.3-bootstrap tetap authoritative; Multi-Quarter Thesis &amp; tactical bias "Long (cautious)" tidak berubah.</p>
+  <p style="margin-bottom:0;"><strong>Catatan untuk watch-list Compass (bukan shift):</strong> item "ETF flow 7D rolling" sudah mencapai <em>minggu ke-4</em> di bawah -$1B. Direkomendasikan /briefing berikutnya melacak eksplisit apakah minggu-5 (a) <em>resume</em> akselerasi &rarr; eskalasi Tier 3 candidate, atau (b) <em>resolve</em> ke positif &rarr; tutup watch. Status saat ini: "decelerating, on-watch".</p>
+</div>
+
+<!-- ============ FASE 6 ============ -->
+<h2 class="sec"><span class="phase">FASE 6</span>Final Decision &mdash; Decision Space untuk Allesandro</h2>
+<p class="lead">Per framework v1.3, keputusan final ada di tangan user (Final Decision Maker). Berikut ruang opsi; framework menyajikan sintesis, bukan verdict buta.</p>
+
+<div class="opt rec avoid-break">
+  <div class="ot">Opsi 1 &mdash; HOLD penuh, value-add ARMED &nbsp;<span class="recpill">SEJALAN BASE CASE</span></div>
+  <p style="margin-bottom:0;">Tahan BTC ~14.2% + TRX ~2.1%, tanpa perubahan. Add-ladder armed ($84k weekly close ATAU hold bersih $75&ndash;76k MA20W ber-volume). Stop $72k. NO hedge. &mdash; Konsisten dengan output 7 agen &amp; scenario tree.</p>
+</div>
+<div class="opt avoid-break">
+  <div class="ot">Opsi 2 &mdash; Probe-add kecil sekarang (+2&ndash;3% BTC @ $77.4k)</div>
+  <p style="margin-bottom:0;">Membaca drift-halt sebagai konfirmasi cukup. <strong>Kontra framework:</strong> entry mid-range gagal Step 4 (PTJ); R/R 3.07 lolos tapi entry $75&ndash;76k jauh lebih bersih (R/R ~5.3); drift-halt baru 1 sesi. Kalau diambil, WAJIB invalidation eksplisit &amp; sizing kecil &mdash; dan secara teknis menjadi keputusan <em>melawan</em> rekomendasi base case (akan dicatat di Override Learning Log).</p>
+</div>
+<div class="opt avoid-break">
+  <div class="ot">Opsi 3 &mdash; Pre-emptive de-risk (reduce BTC) atas ETF minggu-4</div>
+  <p style="margin-bottom:0;">Membaca watch ETF minggu-4 sebagai cukup untuk mengurangi. <strong>Kontra framework:</strong> Tier 3 tidak terkonfirmasi; laju ETF justru melambat; tidak ada shift trigger Compass yang tembus. De-risk pre-emptive di sini = aksi atas noise.</p>
+</div>
+<p><small>Catatan: bila user memilih Opsi 2 atau 3, itu override terhadap sintesis &mdash; dicatat di Override Learning Log dengan reasoning user untuk loop learning (C6).</small></p>
+
+<!-- ============ WATCH ITEMS ============ -->
+<h2 class="sec"><span class="phase">WATCH</span>Watch Items Kritis &mdash; 7 Hari ke Depan</h2>
+<table class="data">
+  <tr><th>#</th><th>Item</th><th>Ambang / Aksi</th></tr>
+  <tr><td>1</td><td><strong>LTH supply weekly delta</strong> (data gap sesi ini)</td><td>Flat/negatif 2-minggu rolling = invalidation base case &rarr; Alt 1. VERIFIKASI di /briefing berikutnya.</td></tr>
+  <tr><td>2</td><td><strong>ETF flow 7D rolling</strong> (minggu ke-4 watch)</td><td>Re-akselerasi sub -$2B = Tier 3 candidate. Flip positif = konfirmasi base case &rarr; tutup watch.</td></tr>
+  <tr><td>3</td><td><strong>BTC vs $75&ndash;76k MA20W</strong></td><td>Test &amp; hold ber-volume = value-add Tranche 1 +5% MENYALA (entry bersih, R/R ~5.3).</td></tr>
+  <tr><td>4</td><td><strong>BTC weekly close</strong></td><td>&lt;$72k = stop (exit/reduce 50%). &gt;$84k = value-add Tranche 1. &gt;$94k = Tranche 2.</td></tr>
+  <tr><td>5</td><td><strong>Fear &amp; Greed</strong></td><td>Sustained &gt;50 = konfirmasi loop reflexive positif (Soros). Balik &lt;30 = loop negatif resume.</td></tr>
+  <tr><td>6</td><td><strong>Tail geopolitik (Timur Tengah)</strong></td><td>Eskalasi nyata Iran/Taiwan = macro tail event &rarr; shift trigger Compass &rarr; Tier 3.</td></tr>
+</table>
+
+<!-- ============ METHOD & SOURCES ============ -->
+<h2 class="sec"><span class="phase">CATATAN</span>Metodologi, Data &amp; Disclaimer</h2>
+<div class="box tint">
+  <p><strong>Metodologi.</strong> Laporan ini dihasilkan dengan mengikuti War Room Operating Manual v1.3 (Co-Evolution Engine) &mdash; 10 fase: Trigger &rarr; Pre-Session &rarr; Smart Data Collection &rarr; Cynefin &rarr; Bias Pre-Check &rarr; Reaksi 7 Agen &rarr; Free Debate &rarr; CSO Synthesis &rarr; Compass Check &rarr; Final Decision. Tujuh agen adalah persona framework adversarial (Druckenmiller, PTJ, Livermore, Soros, Wyckoff, Taleb, Climate-Thesis); CSO = sintesis.</p>
+  <p><strong>Sumber data (live web search, 2026-05-22).</strong> Harga BTC: Fortune, BlockchainReporter. ETF flows: CoinGlass, The Block, Unchained, CryptoTimes. Fear &amp; Greed: Alternative.me, CoinStats. TRX: CoinGecko, MetaMask. Stablecoin: DefiLlama, KuCoin. On-chain (MVRV/NUPL): MacroMicro, Bitbo, Glassnode. Makro (DXY/yields): FRED, Investing.com. Metrik makro/on-chain yang bergerak lambat di-carry-forward dari Data Briefing 2026-05-20 (Notion) &mdash; valid karena harga BTC nyaris flat (+0.3% dalam 2 hari).</p>
+  <p><strong>Keterbatasan.</strong> Delta LTH supply terkini &amp; exchange netflow tidak terverifikasi presisi (ditandai DATA GAP). Angka Fear &amp; Greed punya diskrepansi antar-sumber (ditandai). MVRV Z, NUPL, OI, funding di-carry-forward. Probabilitas scenario tree adalah <em>estimasi judgmental</em>, bukan prediksi terkalibrasi.</p>
+  <p style="margin-bottom:0;"><strong>Disclaimer.</strong> Dokumen ini adalah alat pendukung keputusan (decision-support) yang dirancang untuk memvalidasi pemikiran, menemukan blind spot, dan menegakkan disiplin &mdash; <strong>bukan</strong> rekomendasi investasi tersantun regulasi dan bukan jaminan hasil. Final Decision Maker tetap Allesandro. Sesuai filosofi framework: <em>"Sistem ini bukan harus sejalan dengan saya, tapi bertujuan melengkapi, membantu, dan menuntun saya."</em></p>
+</div>
+
+<p style="text-align:center; color:#94a3b8; font-size:7.5pt; margin-top:8mm;">
+War Room &mdash; Trading Intelligence System &nbsp;&middot;&nbsp; Sesi #009 &nbsp;&middot;&nbsp; 2026-05-22 &nbsp;&middot;&nbsp; Operating Manual v1.3<br>
+Generated via War Room procedure (Notion) &mdash; report build: reports/build.py
+</p>
+
+</body>
+</html>
