@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+reports/_preview_*.png
+reports/_crop_*.png
